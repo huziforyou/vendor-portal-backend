@@ -74,7 +74,10 @@ const app = express();
 // 1. CORS Configuration
 // Note: Frontend deploy hone ke baad uski URL yahan origin mein add karni hogi
 app.use(cors({
-  origin: true, // Sab origins allow kar raha hoon testing ke liye, baad mein specific kar lena
+  origin: [
+    'http://localhost:5173', 
+    'https://smart-dispatch-frontend.vercel.app' // <-- Apna exact frontend URL yahan add karein
+  ], // Sab origins allow kar raha hoon testing ke liye, baad mein specific kar lena
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
